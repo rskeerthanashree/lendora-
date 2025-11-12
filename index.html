@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lendora - own less, share more</title>
+    
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #2a9d8f; /* A friendly teal/green */
+            --secondary-color: #264653; /* A dark, trustworthy blue */
+            --accent-color: #e9c46a; /* A warm, inviting yellow */
+            --light-gray: #f4f4f4;
+            --dark-text: #333;
+            --light-text: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #ffffff;
+            color: var(--dark-text);
+        }
+
+        main {
+            min-height: calc(100vh - 140px); /* Pushes footer down */
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--light-text);
+            border-bottom: 1px solid #ddd;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+        
+        /* --- SINGLE PAGE LOGIC --- */
+        .page {
+            display: none; /* Hide all pages by default */
+        }
+        
+        /* When a page's ID matches the URL anchor (e.g., #about), show it */
+        .page:target {
+            display: block;
+        }
+        /* --- End Single Page Logic --- */
+
+
+        /* --- Hero Section (Homepage) --- */
+        .hero {
+            background: linear-gradient(rgba(42, 157, 143, 0.8), rgba(38, 70, 83, 0.8)), url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf/AABEIAAUACgMBEQACEQEDEQH/xABQAAAnAAAAAAAAAAAAAAAAAAAABgEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAEFAlB/AP/EABQBAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQMBAT8B/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwH/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAY/Av/EABUQAQEAAAAAAAAAAAAAAAAAAAAB/9oACAEBAAE/IYIf/9k='); /* Fallback pattern */
+            background: linear-gradient(rgba(42, 157, 143, 0.8), rgba(38, 70, 83, 0.8)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMzMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMjY0NjUzIiAvPjxwYXRoIGQ9Ik0xMDAgMTY2TDE1MCAxMTZMMjUwIDIxNkwzNTAgMTE2TDQwMCAxNjYiIHN0cm9rZT0iIzJhOWQ4ZiIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==') no-repeat center center/cover; /* Embedded decorative background */
+            color: var(--light-text);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Buttons --- */
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block; /* Make sure <a> tags behave like buttons */
+        }
+
+        .cta-button:hover {
+            background-color: #f4a261; /* A slightly darker orange */
+            transform: translateY(-2px);
+        }
+
+        .cta-button-secondary {
+            background-color: var(--light-text);
+            color: var(--secondary-color);
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .cta-button-secondary:hover {
+            background-color: #eee;
+            transform: translateY(-2px);
+        }
+
+
+        /* --- Features Section (Homepage) --- */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+            flex-wrap: wrap; /* Added for responsiveness */
+        }
+
+        .feature-card {
+            flex-basis: 30%;
+            min-width: 250px; /* Added for responsiveness */
+            text-align: center;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- CTA Banner (Homepage) --- */
+        .cta-banner {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Generic Page Content --- */
+        .page-content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            animation: fadeIn 0.5s ease-in-out; /* Add a nice fade-in effect */
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Widen page for catalog & pricing */
+        .page-content.catalog,
+        .page-content.pricing {
+            max-width: 1200px;
+        }
+
+        .page-content h1 {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-content h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+        }
+
+        .page-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- How It Works Steps --- */
+        .steps {
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .step span {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 1.5rem;
+            line-height: 1;
+        }
+
+        .step h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .step p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- Contact Form --- */
+        .contact-form {
+            margin-bottom: 3rem;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Important for 100% width */
+        }
+
+        .contact-form button {
+            margin-top: 1.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        /* --- Item Catalog Styles --- */
+        .item-catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .item-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden; 
+            text-align: center;
+            display: flex;
+            flex-direction: column; 
+        }
+        
+        .item-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; 
+            background-color: #eee; /* Background for the placeholder */
+        }
+
+        .item-card h3 {
+            color: var(--secondary-color);
+            margin: 1rem 0 0.5rem 0;
+            font-size: 1.25rem;
+        }
+        
+        .item-card .category {
+            display: inline-block;
+            background-color: var(--light-gray);
+            color: var(--dark-text);
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .item-card .status {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .item-card .status.available {
+            color: var(--primary-color);
+        }
+
+        .item-card .status.checked-out {
+            color: #d9534f;
+        }
+        
+        .item-card .item-button {
+            display: block;
+            margin: 0.5rem 1.5rem 1.5rem 1.5rem;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            margin-top: auto; 
+        }
+        
+        /* --- Membership Pricing Styles --- */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch; 
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap; 
+        }
+        
+        .pricing-plan {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            flex-basis: 300px; 
+            flex-grow: 1;
+            max-width: 400px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-plan.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05); 
+        }
+        
+        .popular-badge {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            font-weight: 700;
+            padding: 0.5rem 2rem;
+            position: absolute;
+            top: 25px;
+            right: -50px;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+        }
+
+        .plan-header h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #777;
+        }
+        
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+            text-align: left;
+            flex-grow: 1; 
+        }
+        
+        .plan-features li {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .plan-features li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Lendora</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#browse">Browse Items</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="page">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to Lendora</h1>
+                    <p class="tagline">own less, share more</p>
+                    <p class="description">
+                        Your community library for household items. Why buy when you can borrow?
+                    </p>
+                    <a href="#how-it-works" class="cta-button">Learn How It Works</a>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Save Money</h3>
+                    <p>Access thousands of items, from power tools to kitchenware, for a small membership fee. Stop buying things you'll only use once.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Reduce Waste</h3>
+                    <p>Join the sharing economy. Borrowing instead of buying reduces clutter in your home and waste in our landfills.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Build Community</h3>
+                    <p>Connect with your neighbors by sharing resources. Every item borrowed is a connection made.</p>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <h2>Ready to Join the Community?</h2>
+                <p>Become a Lendora member today and start borrowing!</p>
+                <a href="#membership" class="cta-button-secondary">See Membership Plans</a>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="page-content">
+                <h1>Our Mission</h1>
+                <p>At Lendora, our mission is to build stronger, more sustainable communities by making sharing simple. We believe that access to items shouldn't be limited by income, and that borrowing, not buying, is the future.</p>
+                
+                <h2>Who We Are</h2>
+                <p>We are a team of community organizers, sustainability advocates, and tech enthusiasts who saw a simple problem: our homes are filled with items we barely use, while our neighbors are buying those very same things. Lendora was created to bridge that gap.</p>
+
+                <h2>Why We Started</h2>
+                <p>Lendora was born from a desire to reduce consumer waste and financial burdens. We envision a world where communities share resources freely, connect more meaningfully, and collectively reduce their environmental footprint. "own less, share more" isn't just a tagline—it's our entire philosophy.</p>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="page">
+            <div class="page-content">
+                <h1>How It Works</h1>
+                <p>Getting started with Lendora is as easy as 1-2-3.</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <span>1</span>
+                        <h3>Become a Member</h3>
+                        <p>Sign up for a low-cost monthly or annual membership. This gives you unlimited access to our entire library of household items.</p>
+                    </div>
+                    <div class="step">
+                        <span>2</span>
+                        <h3>Browse & Borrow</h3>
+                        <p>Log in to our online catalog, find the item you need (from a ladder to a stand mixer), and reserve it for the dates you need it.</p>
+                    </div>
+                    <div class="step">
+                        <span>3</span>
+                        <h3>Pick Up & Return</h3>
+                        <p>Pick up your item from our convenient community hub. When you're done, simply return it, clean and ready for the next member.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="browse" class="page">
+            <div class="page-content catalog">
+                <h1>Browse Our Library</h1>
+                <p>Here are just a few of the items available to our members. Our full catalog has over 1,000 items!</p>
+
+                <div class="item-catalog">
+                    <div class="item-card">
+                        <img src="https://images-na.ssl-images-amazon.com/images/I/71AtgkA89hL.jpg" alt="Placeholder Image">
+                        <h3>Power Drill Kit</h3>
+                        <span class="category">Tools</span>
+                        <span class="status available">Available</span>
+                        <a href="#contact" class="cta-button item-button">Reserve</a>
+                    </div>
+                    
+                    <div class="item-card">
+                        <img src="https://www.kitchenaid.in/content/kitchenaid/en_in/countertop-appliances/stand-mixers/see-all/_jcr_content/root/main/parsys-bottom/responsivegrid_340956052/container_copy/wrapperParsys/responsivegrid/image.coreimg.jpeg/1587038508404/stand-mixer.jpeg" alt="Placeholder Image">
+                        <h3>Kitchen Stand Mixer</h3>
+                        <span class="category">Kitchenware</span>
+                        <span class="status checked-out">On Loan</span>
+                        <a href="#" class="cta-button item-button" style="background-color: #aaa; cursor: not-allowed;">Unavailable</a>
+                    </div>
+                    
+                    <div class="item-card">
+                        <img src="https://i5.walmartimages.com/asr/df8c241b-2516-40d2-86c4-f78a43d3e5b4.596d306a3942527fdea0caba257cca42.jpeg" alt="Placeholder Image">
+                        <h3>4-Person Camping Tent</h3>
+                        <span class="category">Outdoor</span>
+                        <span class="status available">Available</span>
+                        <a href="#contact" class="cta-button item-button">Reserve</a>
+                    </div>
+                    
+                    <div class="item-card">
+                        <img src="https://as-assets.marknetalliance.com/affiliate-6/2024/10/medium/CSfr1RBGPxKOUdVUA2h-ymxL.jpeg" alt="Placeholder Image">
+                        <h3>12-Foot Extension Ladder</h3>
+                        <span class="category">Tools</span>
+                        <span class="status available">Available</span>
+                        <a href="#contact" class="cta-button item-button">Reserve</a>
+                    </div>
+                    
+                    <div class="item-card">
+                        <img src="https://m.media-amazon.com/images/I/61I4kWQ4DZL._SY250_.jpg" alt="Placeholder Image">
+                        <h3>HD Home Projector</h3>
+                        <span class="category">Electronics</span>
+                        <span class="status available">Available</span>
+                        <a href="#contact" class="cta-button item-button">Reserve</a>
+                    </div>
+                    
+                    <div class="item-card">
+                        <img src="https://img1.etsystatic.com/057/0/10167816/il_fullxfull.750336233_78ig.jpg" alt="Placeholder Image">
+                        <h3>Folding Chairs (Set of 4)</h3>
+                        <span class="category">Events</span>
+                        <span class="status available">Available</span>
+                        <a href="#contact" class="cta-button item-button">Reserve</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="membership" class="page">
+            <div class="page-content pricing">
+                <h1>Join the Lendora Community</h1>
+                <p>Our simple membership plans give you unlimited access to our entire library of items. Save money, reduce waste, and connect with your neighbors.</p>
+
+                <div class="pricing-container">
+                    
+                    <div class="pricing-plan">
+                        <div class="plan-header">
+                            <h3>Monthly</h3>
+                            <div class="plan-price">$10 <span>/ month</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li>Unlimited borrowing</li>
+                            <li>Access to all item categories</li>
+                            <li>Reserve items in advance</li>
+                            <li>No late fees</li>
+                            <li>Cancel anytime</li>
+                        </ul>
+                        <a href="#contact" class="cta-button">Choose Monthly</a>
+                    </div>
+                    
+                    <div class="pricing-plan popular">
+                        <div class="popular-badge">Popular</div>
+                        <div class="plan-header">
+                            <h3>Annual</h3>
+                            <div class="plan-price">$100 <span>/ year</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><b>Save $20</b> (2 months free!)</li>
+                            <li>Unlimited borrowing</li>
+                            <li>Access to all item categories</li>
+                            <li>Reserve items in advance</li>
+                            <li>No late fees</li>
+                            <li>Priority access to new items</li>
+                        </ul>
+                        <a href="#contact" class="cta-button">Choose Annual</a>
+                    </div>
+                    
+                    <div class="pricing-plan">
+                        <div class="plan-header">
+                            <h3>Day Pass</h3>
+                            <div class="plan-price">$5 <span>/ day</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li>Perfect for a single project</li>
+                            <li>Borrow up to 3 items</li>
+                            <li>24-hour access</li>
+                            <li style="color: transparent;"> </li> <li style="color: transparent;"> </li> </ul>
+                        <a href="#contact" class="cta-button">Choose Day Pass</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="page-content">
+                <h1>Get In Touch</h1>
+                <p>Have questions? Want to partner with us? Or just want to say hello? We'd love to hear from you.</p>
+
+                <form class="contact-form" onsubmit="alert('Message sent (demo)!'); return false;">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                    
+                    <button type="submit" class="cta-button">Send Message</button>
+                </form>
+
+                <div class="contact-info">
+                    <h3>Our Location</h3>
+                    <p>123 Community Way<br>Yourtown, ST 12345</p>
+                    <h3>Email Us</h3>
+                    <p>hello@lendora.community</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lendora. All rights reserved.</p>
+    </footer>
+</body>
+</html>
